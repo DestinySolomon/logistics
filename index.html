@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlobalSkyFleet - Fast, Secure, Worldwide Delivery | International Courier Services</title>
+    <meta name="description" content="GlobalSkyFleet provides fast, secure international courier and logistics services to 220+ countries. Track shipments in real-time with air freight, sea freight, and express delivery solutions. Get instant quotes for worldwide shipping.">
+    <meta name="keywords" content="international courier, worldwide delivery, air freight, sea freight, express delivery, logistics services, shipment tracking, global shipping">
+    <link rel="canonical" href="https://globalskyfleet.com/">
+    <meta name="last-modified" content="${new Date().toISOString()}">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="GlobalSkyFleet - Fast, Secure, Worldwide Delivery">
+    <meta property="og:description" content="International courier and logistics services to 220+ countries with real-time tracking and 24/7 support.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://globalskyfleet.com/">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="GlobalSkyFleet - Fast, Secure, Worldwide Delivery">
+    <meta name="twitter:description" content="International courier and logistics services to 220+ countries with real-time tracking and 24/7 support.">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Remix Icon -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --navy: #0a2463;
+            --skyblue: #3e92cc;
+            --orange: #ff7f11;
+            --orange-dark: #e6710f;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #333;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .text-navy { color: var(--navy) !important; }
+        .bg-navy { background-color: var(--navy) !important; }
+        .text-skyblue { color: var(--skyblue) !important; }
+        .text-orange { color: var(--orange) !important; }
+        .bg-orange { background-color: var(--orange) !important; }
+        .bg-orange-dark { background-color: var(--orange-dark) !important; }
+        .bg-gray-50 { background-color: #f9fafb !important; }
+        
+        .btn-orange {
+            background-color: var(--orange);
+            border-color: var(--orange);
+            color: white;
+        }
+        
+        .btn-orange:hover {
+            background-color: var(--orange-dark);
+            border-color: var(--orange-dark);
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .btn-outline-white {
+            border: 2px solid white;
+            color: white;
+        }
+        
+        .btn-outline-white:hover {
+            background-color: white;
+            color: var(--navy);
+        }
+        
+        .icon-circle {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(to bottom right, var(--navy), var(--skyblue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+        
+        .service-card:hover {
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transform: translateY(-5px);
+        }
+        
+        .testimonial-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            height: 100%;
+            transition: box-shadow 0.3s ease;
+        }
+        
+        .testimonial-card:hover {
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: 180px;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(10, 36, 99, 0.7), rgba(10, 36, 99, 0.5), rgba(10, 36, 99, 0.7));
+        }
+        
+        .top-nav {
+            background-color: var(--navy);
+            padding: 0.75rem 0;
+        }
+        
+        .main-nav {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            padding: 1.25rem 0;
+        }
+        
+        .section-padding {
+            padding: 6rem 0;
+        }
+        
+        .stat-border {
+            border-left: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .stat-border:first-child {
+            border-left: none;
+        }
+        
+        .footer-social {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-social:hover {
+            background-color: var(--skyblue);
+        }
+        
+        .newsletter-input {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+        }
+        
+        .newsletter-input:focus {
+            background: rgba(255,255,255,0.15);
+            border-color: var(--skyblue);
+            color: white;
+            box-shadow: none;
+        }
+        
+        .newsletter-input::placeholder {
+            color: rgba(255,255,255,0.5);
+        }
+        
+        .map-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            object-fit: cover;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding-top: 140px;
+                min-height: 90vh;
+            }
+            
+            .section-padding {
+                padding: 4rem 0;
+            }
+            
+            .stat-border {
+                border-left: none;
+                border-bottom: 1px solid rgba(255,255,255,0.2);
+                padding-bottom: 1.5rem;
+                margin-bottom: 1.5rem;
+            }
+            
+            .stat-border:last-child {
+                border-bottom: none;
+                padding-bottom: 0;
+                margin-bottom: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Navigation -->
+    <div class="top-nav d-none d-lg-block fixed-top" style="z-index: 1050;">
+        <div class="container">
+            <div class="d-flex justify-content-center align-items-center">
+                <div class="d-flex gap-4">
+                    <a href="#air" class="text-white text-decoration-none opacity-90 hover-opacity-100">Air Freight</a>
+                    <a href="#sea" class="text-white text-decoration-none opacity-90 hover-opacity-100">Sea Freight</a>
+                    <a href="#road" class="text-white text-decoration-none opacity-90 hover-opacity-100">Road Courier</a>
+                    <a href="#express" class="text-white text-decoration-none opacity-90 hover-opacity-100">Express Delivery</a>
+                    <a href="#warehouse" class="text-white text-decoration-none opacity-90 hover-opacity-100">Warehousing</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="navbar navbar-expand-lg main-nav fixed-top mt-4 mt-lg-5 pt-lg-0" style="z-index: 1040;">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-3" href="#">
+                <img src="https://public.readdy.ai/ai/img_res/bff3fd19-13f1-4916-8547-1d7e14a0267e.png" alt="GlobalSkyFleet Logo" height="48">
+            </a>
+            
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="ri-menu-line text-navy fs-3"></i>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center gap-3 gap-lg-4">
+                    <li class="nav-item">
+                        <a class="nav-link text-gray-600 hover-text-navy" href="#services">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-gray-600 hover-text-navy" href="#track">Track Shipment</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-gray-600 hover-text-navy" href="#quote">Get a Quote</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-gray-600 hover-text-navy" href="#about">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-gray-600 hover-text-navy" href="#contact">Contact</a>
+                    </li>
+                    <li class="nav-item ms-lg-3">
+                        <a class="btn btn-outline-navy border-2 rounded-pill px-4" href="#login">Login</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <img src="https://readdy.ai/api/search-image?query=modern%20cargo%20airplane%20flying%20through%20dramatic%20sky%20at%20sunset%20with%20vibrant%20orange%20and%20blue%20colors%20global%20logistics%20network%20routes%20connecting%20continents%20abstract%20world%20map%20overlay%20professional%20aviation%20photography%20wide%20angle%20cinematic%20lighting&width=1920&height=1080&seq=hero1&orientation=landscape" alt="Global Delivery Network" class="hero-bg">
+        <div class="hero-overlay"></div>
+        
+        <div class="container position-relative" style="z-index: 2;">
+            <div class="row justify-content-center text-center">
+                <div class="col-12">
+                    <h1 class="display-3 display-md-2 display-lg-1 fw-bold text-white mb-4">
+                        Fast. Secure.<br>Worldwide Delivery.
+                    </h1>
+                    <p class="lead text-white opacity-90 mb-5 mx-auto" style="max-width: 600px;">
+                        Connecting 220+ countries with precision logistics and real-time tracking. Your trusted partner for international shipping solutions.
+                    </p>
+                    <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
+                        <a href="#track" class="btn btn-orange btn-lg rounded-pill px-5 py-3 shadow">
+                            Track Shipment <i class="ri-arrow-right-line ms-2"></i>
+                        </a>
+                        <a href="#quote" class="btn btn-outline-white btn-lg rounded-pill px-5 py-3">
+                            Get a Quote
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center position-absolute start-50 translate-middle-x" style="bottom: 3rem;">
+                <div class="w-1 h-12 bg-white opacity-50 mx-auto mb-2"></div>
+                <i class="ri-arrow-down-line text-white fs-4 animate-bounce"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section-padding bg-gray-50">
+        <div class="container">
+            <div class="row justify-content-center text-center mb-5">
+                <div class="col-lg-8">
+                    <p class="text-skyblue text-uppercase fw-semibold letter-spacing mb-3">GLOBAL LOGISTICS</p>
+                    <h2 class="display-5 fw-bold text-navy mb-4">Services Built for Speed</h2>
+                    <p class="text-muted fs-5">
+                        From air freight to last-mile delivery, we handle every step with precision and care.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card text-center">
+                        <div class="icon-circle">
+                            <i class="ri-plane-line text-white fs-3"></i>
+                        </div>
+                        <h3 class="h4 fw-bold text-navy mb-3">Air Freight</h3>
+                        <p class="text-muted mb-4">
+                            Fast and reliable air cargo services for urgent shipments worldwide with priority handling.
+                        </p>
+                        <a href="#services" class="text-skyblue fw-semibold text-decoration-none">
+                            Learn More <i class="ri-arrow-right-line ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card text-center">
+                        <div class="icon-circle">
+                            <i class="ri-ship-line text-white fs-3"></i>
+                        </div>
+                        <h3 class="h4 fw-bold text-navy mb-3">Sea Freight</h3>
+                        <p class="text-muted mb-4">
+                            Cost-effective ocean freight solutions for large volume shipments to global destinations.
+                        </p>
+                        <a href="#services" class="text-skyblue fw-semibold text-decoration-none">
+                            Learn More <i class="ri-arrow-right-line ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card text-center">
+                        <div class="icon-circle">
+                            <i class="ri-truck-line text-white fs-3"></i>
+                        </div>
+                        <h3 class="h4 fw-bold text-navy mb-3">Road Courier</h3>
+                        <p class="text-muted mb-4">
+                            Efficient ground transportation services for domestic and cross-border deliveries.
+                        </p>
+                        <a href="#services" class="text-skyblue fw-semibold text-decoration-none">
+                            Learn More <i class="ri-arrow-right-line ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card text-center">
+                        <div class="icon-circle">
+                            <i class="ri-flashlight-line text-white fs-3"></i>
+                        </div>
+                        <h3 class="h4 fw-bold text-navy mb-3">Express Delivery</h3>
+                        <p class="text-muted mb-4">
+                            Same-day and next-day delivery options for time-sensitive packages and documents.
+                        </p>
+                        <a href="#services" class="text-skyblue fw-semibold text-decoration-none">
+                            Learn More <i class="ri-arrow-right-line ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="section-padding bg-white">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-4 mb-5 mb-lg-0">
+                    <h2 class="display-5 fw-bold text-navy mb-4">Why Ship With Us?</h2>
+                    <p class="text-muted fs-5">
+                        We combine cutting-edge technology with human expertise to deliver unmatched reliability across every mile. Our commitment to excellence ensures your shipments arrive safely and on time, every time.
+                    </p>
+                </div>
+                
+                <div class="col-lg-8">
+                    <div class="row g-4">
+                        <div class="col-sm-6">
+                            <div class="text-center text-sm-start">
+                                <div class="mb-3">
+                                    <i class="ri-global-line text-skyblue fs-1"></i>
+                                </div>
+                                <h3 class="h4 fw-bold text-navy mb-2">Global Coverage</h3>
+                                <p class="text-muted">220+ countries served</p>
+                            </div>
+                        </div>
+                        
+                        <div class="col-sm-6">
+                            <div class="text-center text-sm-start">
+                                <div class="mb-3">
+                                    <i class="ri-map-pin-time-line text-skyblue fs-1"></i>
+                                </div>
+                                <h3 class="h4 fw-bold text-navy mb-2">Real-Time Tracking</h3>
+                                <p class="text-muted">Live GPS updates</p>
+                            </div>
+                        </div>
+                        
+                        <div class="col-sm-6">
+                            <div class="text-center text-sm-start">
+                                <div class="mb-3">
+                                    <i class="ri-shield-check-line text-skyblue fs-1"></i>
+                                </div>
+                                <h3 class="h4 fw-bold text-navy mb-2">Secure Handling</h3>
+                                <p class="text-muted">ISO-certified processes</p>
+                            </div>
+                        </div>
+                        
+                        <div class="col-sm-6">
+                            <div class="text-center text-sm-start">
+                                <div class="mb-3">
+                                    <i class="ri-customer-service-2-line text-skyblue fs-1"></i>
+                                </div>
+                                <h3 class="h4 fw-bold text-navy mb-2">24/7 Support</h3>
+                                <p class="text-muted">Always available</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Global Reach Section -->
+    <section class="section-padding bg-navy position-relative overflow-hidden">
+        <img src="https://readdy.ai/api/search-image?query=abstract%20world%20map%20with%20glowing%20connection%20lines%20network%20routes%20between%20continents%20dark%20navy%20blue%20background%20minimalist%20style%20global%20logistics%20visualization%20digital%20network%20pattern&width=1920&height=1080&seq=map1&orientation=landscape" alt="World Map" class="map-overlay">
+        
+        <div class="container position-relative" style="z-index: 2;">
+            <div class="row justify-content-center text-center mb-5">
+                <div class="col-lg-8">
+                    <p class="text-orange text-uppercase fw-semibold letter-spacing mb-3">WORLDWIDE REACH</p>
+                    <h2 class="display-5 fw-bold text-white mb-4">Delivering to Every Corner of the Globe</h2>
+                </div>
+            </div>
+            
+            <div class="row justify-content-center mb-5">
+                <div class="col-12">
+                    <img src="https://readdy.ai/api/search-image?query=detailed%20world%20map%20with%20glowing%20orange%20dots%20marking%20major%20shipping%20hubs%20connected%20by%20bright%20blue%20delivery%20routes%20animated%20network%20lines%20between%20continents%20professional%20logistics%20visualization%20dark%20background%20modern%20design&width=1400&height=700&seq=map2&orientation=landscape" alt="Global Delivery Network" class="img-fluid rounded-3">
+                </div>
+            </div>
+            
+            <div class="row text-center">
+                <div class="col-6 col-lg-3 mb-4 mb-lg-0 stat-border">
+                    <div class="display-4 fw-bold text-white mb-2">220+</div>
+                    <div class="text-white opacity-70">Countries</div>
+                </div>
+                
+                <div class="col-6 col-lg-3 mb-4 mb-lg-0 stat-border">
+                    <div class="display-4 fw-bold text-white mb-2">500+</div>
+                    <div class="text-white opacity-70">Hubs</div>
+                </div>
+                
+                <div class="col-6 col-lg-3 mb-4 mb-lg-0 stat-border">
+                    <div class="display-4 fw-bold text-white mb-2">10M+</div>
+                    <div class="text-white opacity-70">Shipments/Year</div>
+                </div>
+                
+                <div class="col-6 col-lg-3 stat-border">
+                    <div class="display-4 fw-bold text-white mb-2">99.8%</div>
+                    <div class="text-white opacity-70">On-Time</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section-padding bg-gradient-orange">
+        <div class="container">
+            <div class="row justify-content-center text-center mb-5">
+                <div class="col-lg-8">
+                    <p class="text-orange text-uppercase fw-semibold letter-spacing mb-3">TRUSTED BY THOUSANDS</p>
+                    <h2 class="display-5 fw-bold text-navy mb-4">What Our Clients Say</h2>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="testimonial-card">
+                        <div class="d-flex align-items-center mb-4">
+                            <img src="https://readdy.ai/api/search-image?query=professional%20business%20woman%20executive%20portrait%20with%20confident%20smile%20in%20modern%20office%20setting%20wearing%20business%20attire%20against%20neutral%20background&width=80&height=80&seq=test1&orientation=squarish" alt="Sarah Johnson" class="rounded-circle me-3" width="64" height="64">
+                            <div>
+                                <h4 class="h5 fw-bold text-navy mb-0">Sarah Johnson</h4>
+                                <p class="text-muted small mb-0">@TechCorp</p>
+                            </div>
+                        </div>
+                        <p class="text-muted mb-4">
+                            "GlobalSkyFleet has transformed our international shipping operations. Their tracking system is incredibly accurate and the delivery times are consistently impressive."
+                        </p>
+                        <div class="text-orange">
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="testimonial-card">
+                        <div class="d-flex align-items-center mb-4">
+                            <img src="https://readdy.ai/api/search-image?query=professional%20asian%20businessman%20executive%20portrait%20with%20friendly%20smile%20in%20corporate%20office%20wearing%20suit%20against%20neutral%20background&width=80&height=80&seq=test2&orientation=squarish" alt="Michael Chen" class="rounded-circle me-3" width="64" height="64">
+                            <div>
+                                <h4 class="h5 fw-bold text-navy mb-0">Michael Chen</h4>
+                                <p class="text-muted small mb-0">@GlobalTrade</p>
+                            </div>
+                        </div>
+                        <p class="text-muted mb-4">
+                            "We ship thousands of packages monthly and GlobalSkyFleet never disappoints. Their customer service team is responsive and professional."
+                        </p>
+                        <div class="text-orange">
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="testimonial-card">
+                        <div class="d-flex align-items-center mb-4">
+                            <img src="https://readdy.ai/api/search-image?query=professional%20hispanic%20businesswoman%20executive%20portrait%20with%20warm%20smile%20in%20modern%20workspace%20wearing%20professional%20attire%20against%20neutral%20background&width=80&height=80&seq=test3&orientation=squarish" alt="Emma Rodriguez" class="rounded-circle me-3" width="64" height="64">
+                            <div>
+                                <h4 class="h5 fw-bold text-navy mb-0">Emma Rodriguez</h4>
+                                <p class="text-muted small mb-0">@EcomStore</p>
+                            </div>
+                        </div>
+                        <p class="text-muted mb-4">
+                            "The best logistics partner we have ever worked with. Fast, reliable, and their rates are very competitive for international shipping."
+                        </p>
+                        <div class="text-orange">
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="position-relative min-vh-75 d-flex align-items-center">
+        <img src="https://readdy.ai/api/search-image?query=modern%20cargo%20airplane%20on%20airport%20runway%20at%20golden%20hour%20sunset%20with%20dramatic%20sky%20professional%20aviation%20photography%20wide%20angle%20view%20logistics%20and%20transportation%20theme%20cinematic%20lighting%20warm%20tones&width=1920&height=1080&seq=cta1&orientation=landscape" alt="Ship with GlobalSkyFleet" class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover object-position-top">
+        <div class="position-absolute top-0 start-0 w-100 h-100 bg-gradient-navy"></div>
+        
+        <div class="container position-relative" style="z-index: 2;">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <p class="text-white opacity-80 text-uppercase fw-semibold letter-spacing mb-3">READY TO SHIP?</p>
+                    <h2 class="display-3 fw-bold text-white mb-4">
+                        Ship with<br>Confidence.<br>Ship with GlobalSkyFleet.
+                    </h2>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="bg-white rounded-4 p-5 text-center">
+                        <h3 class="h2 fw-bold text-navy mb-4">Start Your Journey Today</h3>
+                        <p class="text-muted mb-4">
+                            Join thousands of businesses who trust us with their most critical shipments. Get instant quotes, real-time tracking, and dedicated support.
+                        </p>
+                        <a href="#quote" class="btn btn-orange btn-lg rounded-pill px-5 py-3 shadow">
+                            Start Shipping Now <i class="ri-arrow-right-line ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy text-white py-5">
+        <div class="container py-4">
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <img src="https://public.readdy.ai/ai/img_res/bff3fd19-13f1-4916-8547-1d7e14a0267e.png" alt="GlobalSkyFleet Logo" height="40" class="mb-3">
+                    <p class="text-white opacity-80 small mb-4">
+                        Connecting 220+ countries with precision logistics and real-time tracking. Fast, secure, worldwide delivery.
+                    </p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="footer-social text-white">
+                            <i class="ri-facebook-fill"></i>
+                        </a>
+                        <a href="#" class="footer-social text-white">
+                            <i class="ri-twitter-x-fill"></i>
+                        </a>
+                        <a href="#" class="footer-social text-white">
+                            <i class="ri-linkedin-fill"></i>
+                        </a>
+                        <a href="#" class="footer-social text-white">
+                            <i class="ri-instagram-fill"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="h5 fw-semibold mb-4">Quick Links</h4>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-white opacity-80 hover-opacity-100 text-decoration-none small">Home</a></li>
+                        <li class="mb-2"><a href="#" class="text-white opacity-80 hover-opacity-100 text-decoration-none small">Services</a></li>
+                        <li class="mb-2"><a href="#" class="text-white opacity-80 hover-opacity-100 text-decoration-none small">Track Shipment</a></li>
+                        <li class="mb-2"><a href="#" class="text-white opacity-80 hover-opacity-100 text-decoration-none small">Get a Quote</a></li>
+                        <li class="mb-2"><a href="#" class="text-white opacity-80 hover-opacity-100 text-decoration-none small">About Us</a></li>
+                        <li><a href="#" class="text-white opacity-80 hover-opacity-100 text-decoration-none small">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="h5 fw-semibold mb-4">Our Services</h4>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><span class="text-white opacity-80 small">Air Freight</span></li>
+                        <li class="mb-2"><span class="text-white opacity-80 small">Sea Freight</span></li>
+                        <li class="mb-2"><span class="text-white opacity-80 small">Road Courier</span></li>
+                        <li class="mb-2"><span class="text-white opacity-80 small">Express Delivery</span></li>
+                        <li class="mb-2"><span class="text-white opacity-80 small">Warehousing</span></li>
+                        <li><span class="text-white opacity-80 small">Door-to-Door</span></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="h5 fw-semibold mb-4">Stay Updated</h4>
+                    <p class="text-white opacity-80 small mb-3">
+                        Subscribe to our newsletter for the latest updates and offers.
+                    </p>
+                    <form>
+                        <div class="mb-3">
+                            <input type="email" class="form-control newsletter-input rounded-3 py-2 px-3 small" placeholder="Your email address">
+                        </div>
+                        <button type="submit" class="btn btn-orange w-100 rounded-3 py-2 small fw-semibold">
+                            Subscribe
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <hr class="my-4 opacity-10">
+            
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center">
+                <p class="text-white opacity-60 small mb-3 mb-md-0">
+                    © 2025 GlobalSkyFleet. All rights reserved.
+                </p>
+                <div class="d-flex gap-4">
+                    <a href="#" class="text-white opacity-60 hover-opacity-100 text-decoration-none small">Terms of Service</a>
+                    <a href="#" class="text-white opacity-60 hover-opacity-100 text-decoration-none small">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Simple hover effects
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add hover classes
+            const hoverTextNavy = document.querySelectorAll('.hover-text-navy');
+            hoverTextNavy.forEach(el => {
+                el.addEventListener('mouseenter', function() {
+                    this.classList.add('text-navy');
+                });
+                el.addEventListener('mouseleave', function() {
+                    this.classList.remove('text-navy');
+                });
+            });
+            
+            const hoverOpacity = document.querySelectorAll('.hover-opacity-100');
+            hoverOpacity.forEach(el => {
+                el.addEventListener('mouseenter', function() {
+                    this.classList.remove('opacity-60', 'opacity-80');
+                    this.classList.add('opacity-100');
+                });
+                el.addEventListener('mouseleave', function() {
+                    this.classList.add('opacity-60', 'opacity-80');
+                    this.classList.remove('opacity-100');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
