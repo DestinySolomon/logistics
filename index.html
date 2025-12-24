@@ -42,6 +42,7 @@
         body {
             font-family: 'Inter', sans-serif;
             color: #333;
+            padding-top: 0;
         }
         
         h1, h2, h3, h4, h5, h6 {
@@ -120,8 +121,9 @@
             display: flex;
             align-items: center;
             position: relative;
-            padding-top: 180px;
+            padding-top: 0;
             overflow: hidden;
+            background-color: var(--navy);
         }
         
         .hero-bg {
@@ -143,15 +145,71 @@
             background: linear-gradient(to bottom, rgba(10, 36, 99, 0.7), rgba(10, 36, 99, 0.5), rgba(10, 36, 99, 0.7));
         }
         
+        /* Top Navigation Bar - Fixed at top */
         .top-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1050;
             background-color: var(--navy);
             padding: 0.75rem 0;
+            height: 48px;
+            display: flex;
+            align-items: center;
         }
         
+        /* Main Navigation Bar - Fixed below top nav */
         .main-nav {
-            background-color: white;
-            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
-            padding: 1.25rem 0;
+            position: fixed;
+            top: 48px; /* Height of top nav */
+            left: 0;
+            right: 0;
+            z-index: 1040;
+            transition: all 0.3s ease;
+            background-color: transparent !important; /* Transparent by default */
+            box-shadow: none !important;
+            padding: 1rem 0;
+        }
+        
+        .main-nav.scrolled {
+            background-color: white !important;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1) !important;
+        }
+        
+        .main-nav .nav-link {
+            color: white !important;
+        }
+        
+        .main-nav.scrolled .nav-link {
+            color: #666 !important;
+        }
+        
+        .main-nav.scrolled .nav-link:hover {
+            color: var(--navy) !important;
+        }
+        
+        .main-nav .navbar-brand img {
+            filter: brightness(0) invert(1); /* White logo */
+        }
+        
+        .main-nav.scrolled .navbar-brand img {
+            filter: brightness(0) saturate(100%) invert(12%) sepia(38%) saturate(1760%) hue-rotate(202deg) brightness(92%) contrast(99%);
+        }
+        
+        .main-nav .btn-outline-white {
+            border-color: white;
+            color: white;
+        }
+        
+        .main-nav.scrolled .btn-outline-white {
+            border-color: var(--navy);
+            color: var(--navy);
+        }
+        
+        .main-nav.scrolled .btn-outline-white:hover {
+            background-color: var(--navy);
+            color: white;
         }
         
         .section-padding {
@@ -208,10 +266,24 @@
             object-fit: cover;
         }
         
+        .navbar-toggler {
+            border: none;
+            padding: 0.25rem;
+        }
+        
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+        
+        /* Hero section padding to account for fixed nav height */
+        .hero-section {
+            padding-top: 96px; /* 48px (top nav) + 48px (main nav) */
+        }
+        
         @media (max-width: 768px) {
             .hero-section {
-                padding-top: 140px;
                 min-height: 90vh;
+                padding-top: 60px; /* Account for collapsed nav on mobile */
             }
             
             .section-padding {
@@ -230,12 +302,51 @@
                 padding-bottom: 0;
                 margin-bottom: 0;
             }
+            
+            /* Hide top nav on mobile */
+            .top-nav {
+                display: none !important;
+            }
+            
+            /* Adjust main nav for mobile */
+            .main-nav {
+                top: 0;
+                padding: 0.5rem 0;
+            }
+            
+            .main-nav .navbar-collapse {
+                background-color: white;
+                padding: 1rem;
+                border-radius: 0.5rem;
+                margin-top: 1rem;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            }
+            
+            /* Mobile menu styling */
+            .main-nav.scrolled .navbar-collapse {
+                background-color: white;
+            }
+            
+            .main-nav:not(.scrolled) .navbar-collapse .nav-link {
+                color: #666 !important;
+            }
+            
+            .main-nav:not(.scrolled) .navbar-collapse .btn-outline-white {
+                border-color: var(--navy);
+                color: var(--navy);
+            }
+        }
+        
+        @media (min-width: 769px) {
+            .hero-section {
+                padding-top: 96px;
+            }
         }
     </style>
 </head>
 <body>
-    <!-- Top Navigation -->
-    <div class="top-nav d-none d-lg-block fixed-top" style="z-index: 1050;">
+    <!-- Top Navigation (Sub Navbar) -->
+    <div class="top-nav d-none d-lg-block">
         <div class="container">
             <div class="d-flex justify-content-center align-items-center">
                 <div class="d-flex gap-4">
@@ -250,35 +361,35 @@
     </div>
 
     <!-- Main Navigation -->
-    <nav class="navbar navbar-expand-lg main-nav fixed-top mt-4 mt-lg-5 pt-lg-0" style="z-index: 1040;">
+    <nav class="navbar navbar-expand-lg main-nav">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center gap-3" href="#">
                 <img src="https://public.readdy.ai/ai/img_res/bff3fd19-13f1-4916-8547-1d7e14a0267e.png" alt="GlobalSkyFleet Logo" height="48">
             </a>
             
-            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <i class="ri-menu-line text-navy fs-3"></i>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="ri-menu-line text-white fs-3"></i>
             </button>
             
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto align-items-center gap-3 gap-lg-4">
                     <li class="nav-item">
-                        <a class="nav-link text-gray-600 hover-text-navy" href="#services">Services</a>
+                        <a class="nav-link hover-text-navy" href="#services">Services</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link text-gray-600 hover-text-navy" href="#track">Track Shipment</a>
+                        <a class="nav-link hover-text-navy" href="#track">Track Shipment</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link text-gray-600 hover-text-navy" href="#quote">Get a Quote</a>
+                        <a class="nav-link hover-text-navy" href="#quote">Get a Quote</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link text-gray-600 hover-text-navy" href="#about">About Us</a>
+                        <a class="nav-link hover-text-navy" href="#about">About Us</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link text-gray-600 hover-text-navy" href="#contact">Contact</a>
+                        <a class="nav-link hover-text-navy" href="#contact">Contact</a>
                     </li>
                     <li class="nav-item ms-lg-3">
-                        <a class="btn btn-outline-navy border-2 rounded-pill px-4" href="#login">Login</a>
+                        <a class="btn btn-outline-white border-2 rounded-pill px-4" href="#login">Login</a>
                     </li>
                 </ul>
             </div>
@@ -495,7 +606,7 @@
     </section>
 
     <!-- Testimonials Section -->
-    <section class="section-padding bg-gradient-orange">
+    <section class="section-padding" style="background: linear-gradient(to bottom right, #fffbeb, #fed7aa);">
         <div class="container">
             <div class="row justify-content-center text-center mb-5">
                 <div class="col-lg-8">
@@ -577,7 +688,7 @@
     <!-- CTA Section -->
     <section class="position-relative min-vh-75 d-flex align-items-center">
         <img src="https://readdy.ai/api/search-image?query=modern%20cargo%20airplane%20on%20airport%20runway%20at%20golden%20hour%20sunset%20with%20dramatic%20sky%20professional%20aviation%20photography%20wide%20angle%20view%20logistics%20and%20transportation%20theme%20cinematic%20lighting%20warm%20tones&width=1920&height=1080&seq=cta1&orientation=landscape" alt="Ship with GlobalSkyFleet" class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover object-position-top">
-        <div class="position-absolute top-0 start-0 w-100 h-100 bg-gradient-navy"></div>
+        <div class="position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(to right, rgba(10, 36, 99, 0.8), rgba(10, 36, 99, 0.6));"></div>
         
         <div class="container position-relative" style="z-index: 2;">
             <div class="row align-items-center">
@@ -686,6 +797,44 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     
     <script>
+        // Scroll effect for main navbar
+        window.addEventListener('scroll', function() {
+            const mainNav = document.querySelector('.main-nav');
+            const scrolled = window.scrollY > 100;
+            
+            if (scrolled) {
+                mainNav.classList.add('scrolled');
+            } else {
+                mainNav.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu icon color change
+        const navbarToggler = document.querySelector('.navbar-toggler');
+        const mainNav = document.querySelector('.main-nav');
+        
+        navbarToggler.addEventListener('click', function() {
+            if (mainNav.classList.contains('scrolled')) {
+                this.querySelector('i').classList.remove('text-white');
+                this.querySelector('i').classList.add('text-navy');
+            } else {
+                this.querySelector('i').classList.remove('text-navy');
+                this.querySelector('i').classList.add('text-white');
+            }
+        });
+
+        // Update mobile menu icon on scroll
+        window.addEventListener('scroll', function() {
+            const icon = navbarToggler.querySelector('i');
+            if (mainNav.classList.contains('scrolled')) {
+                icon.classList.remove('text-white');
+                icon.classList.add('text-navy');
+            } else {
+                icon.classList.remove('text-navy');
+                icon.classList.add('text-white');
+            }
+        });
+
         // Simple hover effects
         document.addEventListener('DOMContentLoaded', function() {
             // Add hover classes
@@ -695,7 +844,10 @@
                     this.classList.add('text-navy');
                 });
                 el.addEventListener('mouseleave', function() {
-                    this.classList.remove('text-navy');
+                    const mainNav = document.querySelector('.main-nav');
+                    if (!mainNav.classList.contains('scrolled')) {
+                        this.classList.remove('text-navy');
+                    }
                 });
             });
             
